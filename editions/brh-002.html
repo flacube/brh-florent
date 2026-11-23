@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRH Florent — N° 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0d1b3e; --blue:#1f3a8a; --blue-soft:#e8ecf7;
+    --red:#c8102e; --red-soft:#fbe9ec;
+    --amber:#b45309; --amber-soft:#fdf2e3;
+    --green:#1d6b47; --green-soft:#e6f2ec;
+    --ink:#1b1f2a; --muted:#5b6170; --line:#dcdfe6;
+    --bg:#f5f5f2; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+  a{color:var(--blue)}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;letter-spacing:.02em}
+
+  /* Bandeau */
+  header.mast{background:var(--navy);color:#fff;border-bottom:4px solid var(--red)}
+  .mast-in{max-width:1180px;margin:0 auto;padding:28px 24px 22px}
+  .kicker{display:flex;gap:10px;align-items:center;color:#c9d2ea;text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:700}
+  .kicker .dot{width:8px;height:8px;background:var(--red);border-radius:50%}
+  h1{margin:8px 0 4px;font-size:2.4rem;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+  .sub{color:#c9d2ea;margin:0;font-size:1.05rem}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;color:#e6eaf5}
+  .meta span b{color:#fff}
+  .test{display:inline-block;background:var(--red);color:#fff;padding:2px 8px;border-radius:3px;font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+
+  /* Mise en page */
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 24px 60px;display:grid;grid-template-columns:220px 1fr;gap:36px}
+  nav.toc{position:sticky;top:20px;align-self:start;font-size:.92rem}
+  nav.toc p{margin:0 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:700}
+  nav.toc a{display:block;padding:6px 10px;border-left:3px solid var(--line);color:var(--ink);text-decoration:none}
+  nav.toc a:hover{border-left-color:var(--red);background:#fff}
+  main{min-width:0}
+
+  section{margin-bottom:38px}
+  h2{display:flex;align-items:baseline;gap:12px;font-size:1.35rem;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--navy)}
+  h2 .n{font-family:"IBM Plex Mono",monospace;color:var(--red);font-size:1rem}
+  h3.zone{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:22px 0 10px}
+
+  /* Synthèse */
+  .synth{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--navy);padding:18px 22px;border-radius:4px}
+  .synth ul{margin:0;padding-left:18px}
+  .synth li{margin:6px 0}
+
+  .alert{margin-top:16px;background:var(--amber-soft);border:1px solid #f1d3a8;border-left:6px solid var(--amber);padding:14px 20px;border-radius:4px}
+  .alert strong{color:var(--amber)}
+  .alert ul{margin:8px 0 0;padding-left:18px}
+
+  /* Fiches */
+  .item{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 20px;margin-bottom:12px}
+  .item h4{margin:0 0 4px;font-size:1.08rem;line-height:1.3}
+  .item .when{color:var(--muted);font-size:.88rem;margin-bottom:8px}
+  .item p{margin:6px 0}
+  .item .cdc{margin-top:10px;padding:8px 12px;background:var(--blue-soft);border-radius:3px;font-size:.95rem}
+  .item .cdc b{color:var(--blue)}
+  .item .src{margin-top:8px;font-size:.85rem;color:var(--muted)}
+  .item .src a{margin-right:10px}
+
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+  .tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:3px;border:1px solid transparent}
+  .p-haute{background:var(--red-soft);color:var(--red);border-color:#f2c3cb}
+  .p-moy{background:var(--amber-soft);color:var(--amber);border-color:#f1d3a8}
+  .p-info{background:#eef0f4;color:var(--muted);border-color:var(--line)}
+  .n-applicable{background:var(--green-soft);color:var(--green)}
+  .n-projet{background:var(--blue-soft);color:var(--blue)}
+  .n-verif{background:#fff;color:var(--amber);border-color:#f1d3a8}
+  .n-presse{background:#fff;color:var(--muted);border-color:var(--line)}
+
+  /* Monde compact */
+  .brief{display:grid;grid-template-columns:150px 1fr;gap:4px 16px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 20px;margin-bottom:10px}
+  .brief .pays{font-weight:800;color:var(--navy)}
+  .brief .pays small{display:block;font-weight:400;color:var(--muted)}
+  .brief p{margin:0}
+  .brief .src{grid-column:2;font-size:.85rem;color:var(--muted)}
+
+  .watch li{margin:8px 0}
+  .limits{font-size:.95rem;color:var(--muted)}
+  .limits ul{padding-left:18px}
+
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+  footer .in{max-width:1180px;margin:0 auto;padding:18px 24px 40px}
+
+  @media (max-width:860px){
+    .wrap{grid-template-columns:1fr;gap:10px}
+    nav.toc{position:static;display:flex;flex-wrap:wrap;gap:6px}
+    nav.toc p{width:100%}
+    nav.toc a{border:1px solid var(--line);border-radius:3px;background:#fff;padding:4px 8px}
+    h1{font-size:1.9rem}
+    .brief{grid-template-columns:1fr}
+    .brief .src{grid-column:1}
+  }
+  @media print{
+    nav.toc{display:none} .wrap{grid-template-columns:1fr}
+    header.mast{background:#fff;color:var(--ink)} .sub,.meta,.kicker{color:var(--ink)}
+    .item,.brief{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="mast-in">
+    <div class="kicker"><span class="dot"></span>Veille hebdomadaire · Sécurité civile</div>
+    <h1>BRH Florent</h1>
+    <p class="sub">Bulletin de renseignements hebdomadaire à l'usage du chef de centre — CIS Castelnau-de-Médoc · Sainte-Hélène · Salaunes</p>
+    <div class="meta">
+      <span class="test">N° 2</span>
+      <span>Période : <b>16 au 22 novembre 2026</b></span>
+      <span>Rédigé le : <b>lundi 23 novembre 2026</b></span>
+      <span>Lecture : <b>≈ 12 min</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Sommaire">
+    <p>Sommaire</p>
+    <a href="#synthese">Synthèse</a>
+    <a href="#actu">1 · Actualité</a>
+    <a href="#juridique">2 · Juridique &amp; Parlement</a>
+    <a href="#rh">3 · RH &amp; dialogue social</a>
+    <a href="#doctrine">4 · Doctrine &amp; formation</a>
+    <a href="#surveiller">5 · À surveiller</a>
+    <a href="#sources">6 · Sources &amp; limites</a>
+  </nav>
+
+  <main>
+
+    <!-- SYNTHÈSE -->
+    <section id="synthese">
+      <h2><span class="n">00</span>Synthèse de la semaine</h2>
+      <div class="synth">
+        <ul>
+          <li><b>Budget 2027 de la sécurité civile</b> : la note du rapporteur spécial du Sénat chiffre le programme 161 à 2,06 Md€ en AE et 1,10 Md€ en CP. Il juge que le fléchage des 200 M€ de TSCA vers les SDIS n'est pas garanti. Le 18 novembre, le Gouvernement a de nouveau évoqué 200 M€ de « moyens capacitaires » en séance.</li>
+          <li><b>CNRACL</b> (mise à jour) : le Sénat a adopté le PLFSS 2027 le 18 novembre. Un amendement limite le taux de cotisation employeur à 39,3 % en 2027 au lieu de 40,65 %. Une CMP doit suivre, avec une issue incertaine.</li>
+          <li><b>Mortiers d'artifice</b> : le décret n° 2026-1047, paru au JO du 15 novembre, interdit la vente et l'usage de nombreux artifices F2 et F3 aux particuliers jusqu'au 27 novembre inclus.</li>
+          <li><b>Europe</b> : le Conseil de l'UE a adopté le 20 novembre un mandat partiel sur le mécanisme de protection civile 2028-2034. La présidence évoque 6,94 Md€, contre 12,42 Md€ voulus par le Parlement.</li>
+          <li><b>Dialogue social</b> : rassemblement de pompiers grévistes devant la préfecture de l'Hérault le 20 novembre. La dépose des casques du 4 décembre se confirme.</li>
+        </ul>
+      </div>
+      <div class="alert">
+        <strong>Actions sous 30 jours</strong> — aucune mise en conformité réglementaire n'a été identifiée. Les sommaires du JO de la semaine n'ont été que partiellement vérifiés (voir 06). Deux points méritent votre attention :
+        <ul>
+          <li>Jusqu'au 27 novembre, l'interdiction des artifices F2/F3 reste en vigueur. Rappelez aux équipes la vigilance lors des interventions en contexte de violences urbaines ou de feux de mobilier urbain.</li>
+          <li>Le 4 décembre (fin du préavis national et dépose des casques) : vérifiez que vos adjoints connaissent les consignes du SDIS sur la continuité de service.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ACTUALITÉ -->
+    <section id="actu">
+      <h2><span class="n">01</span>Actualité sécurité civile</h2>
+
+      <h3 class="zone">France</h3>
+
+      <article class="item">
+        <div class="tags"><span class="tag p-info">Information</span><span class="tag n-presse">Veille spécialisée</span></div>
+        <h4>Intempéries sur le tiers nord de la France, puis alerte sur le Centre-Est et la Corse</h4>
+        <div class="when">À partir du 17 novembre 2026 ; alerte pour les 22 et 23 novembre</div>
+        <p>CatNat signale des dépressions actives sur le nord de la France et l'Italie, avec des inondations et des coulées de boue, notamment dans le Montreuillois et à Fruges (Pas-de-Calais). Aucun bilan chiffré n'est donné. Le 22 novembre, CatNat a émis une alerte aux pluies et vents forts pour le Centre-Est et la Corse.</p>
+        <div class="src">Sources : <a href="https://catnat.net/veille-catastrophes-naturelles/veille-des-catastrophes-naturelles/archive-des-catastrophes/231-intemperies-monde/38559-des-depressions-actives-affectent-le-tiers-nord-de-la-france-et-litalie">CatNat (tiers nord)</a><a href="https://catnat.net/veille-catastrophes-naturelles/alertes-et-previsions/alertes-et-vigilances/38580-22-et-23-11-alerte-aux-intemperies-pluvio-venteuses-pour-le-centre-est-et-la-corse">CatNat (alerte 22-23 nov.)</a> · <span class="tag n-verif">Lu via le flux RSS</span></div>
+      </article>
+
+      <article class="item">
+        <div class="tags"><span class="tag p-info">Information</span><span class="tag n-verif">À vérifier</span></div>
+        <h4>Nouvel arrêté de reconnaissance de l'état de catastrophe naturelle</h4>
+        <div class="when">Arrêté du 13 novembre 2026, JO n° 272 du 21 novembre 2026</div>
+        <p>Je n'ai lu que le titre de l'arrêté. Je ne sais donc pas quelles communes sont concernées, ni s'il en vise en Gironde. Vu sa date, il ne peut pas concerner les inondations de l'Hérault et du Gard des 14 et 15 novembre.</p>
+        <div class="src">Source : <a href="https://catnat.net/arretes-cat-nat/arretes-de-catastrophes-naturelles/38579-jo-n-272-du-21-novembre-2026-arrete-du-13-novembre-2026-portant-reconnaissance-de-letat-de-catastrophe-naturelle">CatNat (titre seul)</a></div>
+      </article>
+
+      <p class="limits">Gironde et Nouvelle-Aquitaine : la recherche dédiée n'a fait remonter aucune information significative pour la semaine. Le site du SDIS 33 et les communiqués de la préfecture n'ont pas été consultés.</p>
+
+      <h3 class="zone">Europe</h3>
+
+      <div class="brief">
+        <div class="pays">Turquie<small>vers le 18 novembre</small></div>
+        <p>Inondations dans la province de Gaziantep, dans le sud-est du pays. Aucun bilan humain n'est indiqué.</p>
+        <div class="src"><a href="https://catnat.net/veille-catastrophes-naturelles/veille-des-catastrophes-naturelles/archive-des-catastrophes/218-inondations-monde/38570-inondations-dans-la-province-turque-de-gaziantep">CatNat</a></div>
+      </div>
+      <p class="limits">Aucune activation notable du mécanisme de protection civile de l'UE n'a été relevée cette semaine (voir 02 pour le volet réglementaire).</p>
+
+      <h3 class="zone">Monde</h3>
+
+      <div class="brief">
+        <div class="pays">Afrique du Sud<small>vers le 19 novembre</small></div>
+        <p>De violents orages ont provoqué des inondations dans la région de Johannesburg, notamment à Soweto et Alexandra. Deux morts sont signalés.</p>
+        <div class="src"><a href="https://catnat.net/veille-catastrophes-naturelles/veille-des-catastrophes-naturelles/archive-des-catastrophes/225-orages-et-foudre-monde/38577-de-forts-orages-touchent-la-region-de-johannesbourg-afrique-du-sud">CatNat</a></div>
+      </div>
+      <div class="brief">
+        <div class="pays">Brésil<small>17 – 20 novembre</small></div>
+        <p>Orages violents et tornades dans le Rio Grande do Sul, avec un mort à Tupanciretã. Dans le Mato Grosso, la foudre a fait un autre mort à Nova Mutum.</p>
+        <div class="src"><a href="https://catnat.net/veille-catastrophes-naturelles/veille-des-catastrophes-naturelles/archive-des-catastrophes/225-orages-et-foudre-monde/38578-violents-orages-et-tornades-font-1-mort-dans-le-sud-est-du-bresil">CatNat (tornades)</a><a href="https://catnat.net/veille-catastrophes-naturelles/veille-des-catastrophes-naturelles/archive-des-catastrophes/225-orages-et-foudre-monde/38563-la-foudre-fait-un-mort-dans-le-mato-grosso-bresil">CatNat (foudre)</a></div>
+      </div>
+      <div class="brief">
+        <div class="pays">Inde<small>vers le 20 novembre</small></div>
+        <p>La tempête tropicale Akvan a touché l'Odisha, près de Gopalpur. Aucun dommage majeur ni victime n'est signalé à ce stade.</p>
+        <div class="src"><a href="https://catnat.net/veille-catastrophes-naturelles/veille-des-catastrophes-naturelles/archive-des-catastrophes/223-cyclones-et-tempetes-tropicales-monde/38576-la-tempete-tropicale-akvan-touche-lest-de-linde">CatNat</a></div>
+      </div>
+      <div class="brief">
+        <div class="pays">États-Unis, Iran<small>vers le 18 – 19 novembre</small></div>
+        <p>Pluies intenses et inondations dans le sud-est de la Floride, avec des sauvetages mais sans bilan chiffré. En Iran, la province du Mazandaran est inondée (112 mm à Nowshahr), sans bilan indiqué.</p>
+        <div class="src"><a href="https://catnat.net/veille-catastrophes-naturelles/veille-des-catastrophes-naturelles/archive-des-catastrophes/218-inondations-monde/38573-des-pluies-intenses-provoquent-des-inondations-dans-le-sud-est-de-la-floride-usa">CatNat (Floride)</a><a href="https://catnat.net/veille-catastrophes-naturelles/veille-des-catastrophes-naturelles/archive-des-catastrophes/218-inondations-monde/38569-inondations-dans-la-province-septentrionale-iranienne-de-mazandaran">CatNat (Iran)</a></div>
+      </div>
+    </section>
+
+    <!-- JURIDIQUE -->
+    <section id="juridique">
+      <h2><span class="n">02</span>Veille juridique &amp; parlementaire</h2>
+
+      <article class="item">
+        <div class="tags"><span class="tag p-moy">Priorité moyenne</span><span class="tag n-applicable">Texte applicable</span><span class="tag n-verif">Contrôle rétroactif JO</span></div>
+        <h4>2.1 · Décret n° 2026-1047 du 14 novembre 2026 : interdiction temporaire des artifices de divertissement</h4>
+        <div class="when">JO n° 267 du 15 novembre 2026 · applicable jusqu'au 27 novembre 2026 inclus</div>
+        <p>Sur tout le territoire, le décret interdit la vente et l'utilisation d'une liste d'articles pyrotechniques des catégories F2 et F3 : pétards, batteries, fusées, chandelles romaines, pots à feu en mortier, etc. Les professionnels agréés et les collectivités publiques sont exemptés. Le motif invoqué est le risque de troubles graves lors des blocages de lycées et d'universités et lors des manifestations. Le décret ne prévoit pas de sanctions propres. Maire-info rappelle les peines du Code pénal et de la loi « Ripost » du 18 août 2026.</p>
+        <div class="cdc"><b>Pour le chef de centre :</b> il n'y a rien à mettre en conformité. Ce texte rappelle toutefois que ces engins sont employés contre des agents publics. Pendant cette période, signalez tout tir visant les engins ou le personnel. Ce décret est paru dans les JO du 10 au 15 novembre, qui n'avaient pas été consultés dans le n° 1.</div>
+        <div class="src">Sources : <a href="https://aida.ineris.fr/reglementation/decret-ndeg-2026-1047-141126-portant-interdiction-vente-dutilisation-dengins">AIDA (INERIS), texte du décret</a><a href="https://www.maire-info.com//le-gouvernement-interdit-totalement-la-vente-de-mortiers-d'artifice-aux-particuliers-jusqu'au-27-novembre-article2-31289">Maire-info, 16 nov.</a></div>
+      </article>
+
+      <article class="item">
+        <div class="tags"><span class="tag p-moy">Priorité moyenne</span><span class="tag n-projet">Projet de loi de finances</span><span class="tag p-info">Mise à jour</span></div>
+        <h4>2.2 · PLF 2027, programme 161 : la note du rapporteur spécial du Sénat</h4>
+        <div class="when">Examen en commission des finances le 4 novembre 2026 ; note lue cette semaine</div>
+        <p><b>Ce qui a changé depuis le n° 0 :</b> le contenu de la note est désormais connu. Le programme 161 atteint 2 062,3 M€ en AE (+109 %) et 1 098,3 M€ en CP (+25,6 %). La hausse des AE vient surtout du nouveau marché de maintien en condition opérationnelle des avions sur dix ans. Les pactes capacitaires « nouvelle génération » recevraient 181 M€ en AE et environ 76,6 M€ en CP. La subvention à l'ANSC pour NexSIS est portée à 47,07 M€. L'article 14 du PLF relève la TSCA sur l'assurance automobile facultative de 18 % à 18,9 %, pour un rendement d'environ 200 M€. Le rapporteur Jean-Pierre Vogel parle d'un « rendez-vous manqué » sur le modèle de financement. Selon lui, les documents budgétaires ne garantissent pas que ces 200 M€ iront bien aux SDIS.</p>
+        <div class="cdc"><b>Pour le chef de centre :</b> les crédits destinés aux pactes capacitaires restent à répartir et leurs modalités ne sont pas définies. Il est encore trop tôt pour en attendre des matériels en 2027 au niveau des CIS. Ce n'est qu'un projet, en attente du vote en séance.</div>
+        <div class="src">Source : <a href="https://www.senat.fr/fileadmin/cru-1792598966/Commissions/Finances/2026-2027/PLF_2027/NP/NP_PLF_2027_Securite_civile.pdf">Sénat, note de présentation PLF 2027 Sécurité civile</a> · <span class="tag n-verif">Seconde moitié lue sous forme résumée</span></div>
+      </article>
+
+      <article class="item">
+        <div class="tags"><span class="tag p-moy">Priorité moyenne</span><span class="tag n-projet">Projet, navette</span><span class="tag p-info">Mise à jour</span></div>
+        <h4>2.3 · PLFSS 2027 adopté par le Sénat : la hausse CNRACL atténuée</h4>
+        <div class="when">Vote du mercredi 18 novembre 2026 (201 pour, 124 contre)</div>
+        <p><b>Ce qui a changé depuis le n° 1 :</b> le texte a été voté. Un amendement sénatorial fixe le taux de cotisation employeur CNRACL à 39,3 % en 2027, au lieu de 40,65 %. L'article 14 prévoit par ailleurs que la Cnaf rembourse à la CNRACL la majoration pour trois enfants, soit environ 800 M€ par an. L'Assemblée ayant rejeté le texte, une CMP doit se réunir. Localtis juge un compromis peu probable et évoque un possible recours au 49.3 ou aux ordonnances.</p>
+        <div class="src">Source : <a href="https://www.banquedesterritoires.fr/plfss-2027-le-senat-vote-un-budget-de-la-secu-plus-favorable-aux-collectivites">Banque des Territoires (Localtis), 18 nov.</a> · <span class="tag n-presse">Presse spécialisée</span></div>
+      </article>
+
+      <article class="item">
+        <div class="tags"><span class="tag p-info">Information</span><span class="tag n-verif">À vérifier</span></div>
+        <h4>2.4 · Questions au Gouvernement du 18 novembre : SDIS, accise et moyens capacitaires</h4>
+        <div class="when">Sénat, séance du mercredi 18 novembre 2026</div>
+        <p>Une sénatrice des Bouches-du-Rhône a interrogé le Gouvernement sur le remboursement de l'accise sur les carburants des SDIS. Le ministre chargé des comptes publics a répondu que ce dispositif, voté en 2023, se poursuivra en 2027, et que le PLF prévoit 200 M€ de moyens capacitaires. Une seconde question sur les SDIS a reçu une réponse du ministre de l'Intérieur, que je n'ai lue que sous forme résumée. Il y aurait évoqué un effort d'environ 200 M€ sur le programme 161, le doublement des moyens aériens loués, le projet de loi de modernisation, des autorisations d'absence pour les volontaires et une réflexion sur le secours à personne.</p>
+        <div class="src">Source : <a href="https://www.senat.fr/cra/s20261118/s20261118.pdf">Sénat, compte rendu analytique du 18 novembre</a></div>
+      </article>
+
+      <article class="item">
+        <div class="tags"><span class="tag p-moy">Priorité moyenne</span><span class="tag n-projet">Projet de règlement UE</span><span class="tag p-info">Mise à jour</span></div>
+        <h4>2.5 · Mécanisme de protection civile de l'Union 2028-2034 : mandat partiel du Conseil</h4>
+        <div class="when">Vendredi 20 novembre 2026</div>
+        <p><b>Ce qui a changé depuis le n° 1 :</b> après le vote du Parlement le 12 novembre, le Conseil a adopté un mandat de négociation partiel. Les volets financiers en sont exclus, car ils restent liés au cadre financier pluriannuel. Les États membres préfèrent une cellule d'analyse et d'appui au sein de l'ERCC à une nouvelle plateforme de crise. Ils soutiennent une coopération civilo-militaire renforcée, sans remettre en cause le caractère civil du mécanisme. La présidence envisagerait 6,94 Md€, contre 10,68 Md€ proposés par la Commission et 12,42 Md€ par le Parlement. Les trilogues peuvent désormais s'ouvrir.</p>
+        <div class="src">Sources : <a href="https://agenceurope.eu/en/bulletin/article/13986/7/eu-council-adopts-partial-negotiating-mandate-on-stronger-civil-protection-and-health-preparedness">Agence Europe</a><a href="https://www.eunews.it/en/2026/11/20/multiannual-budget-eu-council-reaches-agreement-in-principle-on-a-stronger-civil-protection-mechanism/">Eunews (titre seul)</a> · <span class="tag n-presse">Presse, à confirmer par le communiqué du Conseil</span></div>
+      </article>
+
+      <p class="limits">Pas d'évolution repérée sur la PPL réserve communale, le dépôt du projet de loi de modernisation de la sécurité civile ou la jurisprudence du Conseil d'État.</p>
+    </section>
+
+    <!-- RH -->
+    <section id="rh">
+      <h2><span class="n">03</span>RH, dialogue social &amp; volontariat</h2>
+
+      <article class="item">
+        <div class="tags"><span class="tag p-moy">Priorité moyenne</span><span class="tag n-presse">Presse régionale</span></div>
+        <h4>Hérault : pompiers grévistes devant la préfecture</h4>
+        <div class="when">Vendredi 20 novembre 2026</div>
+        <p>Une quinzaine d'engins, siglés « en grève », se sont rassemblés sirènes hurlantes devant la préfecture de l'Hérault. Une délégation a été reçue par le cabinet du préfet. Les syndicats réclament davantage de moyens de l'État et la revalorisation de l'indemnité de feu, aujourd'hui à 25 %. Selon le SNSPP-PATS 34, il manquerait 20 000 professionnels en France.</p>
+        <div class="src">Source : <a href="https://infoccitanie.fr/herault-sirenes-hurlantes-les-pompiers-en-colere-devant-la-prefecture">InfOccitanie, 20 nov.</a></div>
+      </article>
+
+      <article class="item">
+        <div class="tags"><span class="tag p-moy">Priorité moyenne</span><span class="tag n-presse">Syndicat / presse</span><span class="tag p-info">Mise à jour</span></div>
+        <h4>Préavis national : la dépose des casques du 4 décembre se confirme</h4>
+        <div class="when">Préavis du 21 octobre au 4 décembre 2026 inclus</div>
+        <p><b>Ce qui a changé :</b> aucune nouvelle date nationale n'est annoncée d'ici au 4 décembre. La CGT des SDIS n'a rien publié depuis le 13 novembre. Les revendications de l'intersyndicale portent sur le financement pérenne, la réduction des transports non urgents demandés par le SAMU, le recrutement et la filière. Elle attend aussi des engagements sur trois textes : loi de modernisation, PLF 2027 et protocole santé-sécurité. Les volontaires ne sont pas appelés à la grève.</p>
+        <div class="src">Sources : <a href="https://www.cgtdessdis.com/">CGT des SDIS</a><a href="https://www.actu-alt-plus.com/idees-solutions/greve-pompiers-23-novembre-2026-secours-assures/43795/">Actu Alt Plus, 21 nov.</a> · <span class="tag n-verif">Article rédigé avec l'aide de l'IA selon le site, à confirmer</span></div>
+      </article>
+
+      <p class="limits">Volontariat : pas de texte nouveau repéré. La note de la tutelle attendue après l'arrêt du Conseil d'État du 9 juillet 2026 n'est toujours pas signalée comme publiée.</p>
+    </section>
+
+    <!-- DOCTRINE -->
+    <section id="doctrine">
+      <h2><span class="n">04</span>Doctrine, formation &amp; RETEX</h2>
+
+      <article class="item">
+        <div class="tags"><span class="tag p-info">Information</span><span class="tag n-projet">Rapport parlementaire</span></div>
+        <h4>Flotte aérienne et NexSIS : les points d'alerte du rapporteur spécial</h4>
+        <div class="when">Note PLF 2027, commission des finances du Sénat</div>
+        <p>La note qualifie la saison feux 2026 de hors norme (96 533 ha brûlés au 30 août, quatre sapeurs-pompiers morts en intervention). Elle pointe une disponibilité insuffisante de la flotte : 66 % pour les hélicoptères et 88 % pour les avions en 2025, contre des cibles de 75 % et 98 %. Sur les 36 H145 commandés, 19 devraient être livrés d'ici fin 2026. Le rapporteur déplore l'absence d'une flotte opérationnelle dès le début de la saison feu. Les éléments sur NexSIS et sur les livraisons de DHC-515 n'ont été lus que sous forme résumée.</p>
+        <div class="cdc"><b>Pour le chef de centre :</b> pour la campagne FDF 2027 dans le massif landais, l'appui aérien national restera contraint. Il faut continuer à miser sur l'attaque des feux naissants par les moyens terrestres.</div>
+        <div class="src">Source : <a href="https://www.senat.fr/fileadmin/cru-1792598966/Commissions/Finances/2026-2027/PLF_2027/NP/NP_PLF_2027_Securite_civile.pdf">Sénat, note de présentation PLF 2027</a></div>
+      </article>
+
+      <p class="limits">Domaines sans évolution significative repérée cette semaine : SSUAP, incendie urbain, secours routier, NRBC, risques technologiques, GOC, transmissions, sécurité des intervenants, ENSOSP, HAS/INRS. Aucun RETEX officiel n'est encore publié sur les inondations de Montpellier.</p>
+    </section>
+
+    <!-- À SURVEILLER -->
+    <section id="surveiller">
+      <h2><span class="n">05</span>Points à surveiller</h2>
+      <ul class="watch">
+        <li><b>Fin du préavis national et dépose des casques</b> — 4 décembre, devant les préfectures.</li>
+        <li><b>Interdiction des artifices F2/F3</b> — fin le 27 novembre. Une éventuelle prolongation est à guetter (nouveau).</li>
+        <li><b>PLFSS 2027</b> — CMP, puis lecture définitive ou 49.3. Le taux CNRACL 2027 retenu en fin de navette est à suivre (nouveau).</li>
+        <li><b>PLF 2027, programme 161</b> — date de la séance publique au Sénat toujours non confirmée. Le fléchage des 200 M€ de TSCA vers les SDIS est à suivre.</li>
+        <li><b>Mécanisme de protection civile de l'UE 2028-2034</b> — ouverture des trilogues ; l'enveloppe financière dépend du CFP.</li>
+        <li><b>Projet de loi de modernisation de la sécurité civile</b> — de nouveau évoqué au Sénat le 18 novembre, toujours pas déposé.</li>
+        <li><b>Note de la tutelle après l'arrêt du Conseil d'État du 9 juillet 2026 (SPV)</b> — pas de publication repérée.</li>
+        <li><b>Réserve communale</b> — deuxième lecture à l'Assemblée ou CMP. Pas d'évolution.</li>
+        <li><b>Décret n° 2026-1026 (maladies professionnelles)</b> — tableaux concernés toujours non vérifiés.</li>
+        <li><b>Hérault et Gard</b> — bilan consolidé et arrêté CatNat à venir. L'arrêté du 13 novembre ne peut pas les couvrir.</li>
+        <li><b>Arrêté CatNat du 13 novembre (JO du 21 novembre)</b> — communes concernées à vérifier, notamment en Gironde (nouveau).</li>
+        <li><i>Clos :</i> contrôle rétroactif des JO du 10 au 15 novembre, partiel, qui a fait apparaître le décret n° 2026-1047.</li>
+      </ul>
+    </section>
+
+    <!-- SOURCES -->
+    <section id="sources">
+      <h2><span class="n">06</span>Sources &amp; limites</h2>
+      <div class="limits">
+        <ul>
+          <li><b>Lacune :</b> les sommaires JORF du 16 au 22 novembre n'ont pas été lus directement sur Légifrance. Seuls le décret n° 2026-1047 et l'arrêté CatNat ont été repérés, par des sources secondaires. La veille réglementaire reste incomplète.</li>
+          <li>Les sources suivantes n'ont pu être lues que partiellement ou sous forme résumée : le compte rendu du Sénat du 18 novembre, la seconde moitié de la note PLF 2027 et la page d'accueil de la CGT des SDIS. Eunews, SUD SDIS, info.gouv.fr, Europe 1 et Ouest-France étaient inaccessibles.</li>
+          <li>Les données CatNat sont des relevés de veille et non des bilans officiels. L'article d'Actu Alt Plus est signalé par le site comme rédigé avec l'aide de l'IA.</li>
+          <li>Sources principales : Sénat, AIDA (INERIS), Banque des Territoires, Maire-info, Agence Europe, CatNat, InfOccitanie, CGT des SDIS.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="in"><a href="../archives.html">Éditions précédentes</a> · BRH Florent — document de veille personnel, sans caractère officiel. Il ne remplace pas la consultation des sources citées.</div>
+</footer>
+
+</body>
+</html>
