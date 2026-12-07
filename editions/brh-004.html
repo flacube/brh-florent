@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRH Florent — N° 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0d1b3e; --blue:#1f3a8a; --blue-soft:#e8ecf7;
+    --red:#c8102e; --red-soft:#fbe9ec;
+    --amber:#b45309; --amber-soft:#fdf2e3;
+    --green:#1d6b47; --green-soft:#e6f2ec;
+    --ink:#1b1f2a; --muted:#5b6170; --line:#dcdfe6;
+    --bg:#f5f5f2; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+  a{color:var(--blue)}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;letter-spacing:.02em}
+
+  /* Bandeau */
+  header.mast{background:var(--navy);color:#fff;border-bottom:4px solid var(--red)}
+  .mast-in{max-width:1180px;margin:0 auto;padding:28px 24px 22px}
+  .kicker{display:flex;gap:10px;align-items:center;color:#c9d2ea;text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:700}
+  .kicker .dot{width:8px;height:8px;background:var(--red);border-radius:50%}
+  h1{margin:8px 0 4px;font-size:2.4rem;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+  .sub{color:#c9d2ea;margin:0;font-size:1.05rem}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;color:#e6eaf5}
+  .meta span b{color:#fff}
+  .test{display:inline-block;background:var(--red);color:#fff;padding:2px 8px;border-radius:3px;font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+
+  /* Mise en page */
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 24px 60px;display:grid;grid-template-columns:220px 1fr;gap:36px}
+  nav.toc{position:sticky;top:20px;align-self:start;font-size:.92rem}
+  nav.toc p{margin:0 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:700}
+  nav.toc a{display:block;padding:6px 10px;border-left:3px solid var(--line);color:var(--ink);text-decoration:none}
+  nav.toc a:hover{border-left-color:var(--red);background:#fff}
+  main{min-width:0}
+
+  section{margin-bottom:38px}
+  h2{display:flex;align-items:baseline;gap:12px;font-size:1.35rem;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--navy)}
+  h2 .n{font-family:"IBM Plex Mono",monospace;color:var(--red);font-size:1rem}
+  h3.zone{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:22px 0 10px}
+
+  /* Synthèse */
+  .synth{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--navy);padding:18px 22px;border-radius:4px}
+  .synth ul{margin:0;padding-left:18px}
+  .synth li{margin:6px 0}
+
+  .alert{margin-top:16px;background:var(--amber-soft);border:1px solid #f1d3a8;border-left:6px solid var(--amber);padding:14px 20px;border-radius:4px}
+  .alert strong{color:var(--amber)}
+  .alert ul{margin:8px 0 0;padding-left:18px}
+
+  /* Fiches */
+  .item{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 20px;margin-bottom:12px}
+  .item h4{margin:0 0 4px;font-size:1.08rem;line-height:1.3}
+  .item .when{color:var(--muted);font-size:.88rem;margin-bottom:8px}
+  .item p{margin:6px 0}
+  .item .cdc{margin-top:10px;padding:8px 12px;background:var(--blue-soft);border-radius:3px;font-size:.95rem}
+  .item .cdc b{color:var(--blue)}
+  .item .src{margin-top:8px;font-size:.85rem;color:var(--muted)}
+  .item .src a{margin-right:10px}
+
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+  .tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:3px;border:1px solid transparent}
+  .p-haute{background:var(--red-soft);color:var(--red);border-color:#f2c3cb}
+  .p-moy{background:var(--amber-soft);color:var(--amber);border-color:#f1d3a8}
+  .p-info{background:#eef0f4;color:var(--muted);border-color:var(--line)}
+  .n-applicable{background:var(--green-soft);color:var(--green)}
+  .n-projet{background:var(--blue-soft);color:var(--blue)}
+  .n-verif{background:#fff;color:var(--amber);border-color:#f1d3a8}
+  .n-presse{background:#fff;color:var(--muted);border-color:var(--line)}
+
+  /* Monde compact */
+  .brief{display:grid;grid-template-columns:150px 1fr;gap:4px 16px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 20px;margin-bottom:10px}
+  .brief .pays{font-weight:800;color:var(--navy)}
+  .brief .pays small{display:block;font-weight:400;color:var(--muted)}
+  .brief p{margin:0}
+  .brief .src{grid-column:2;font-size:.85rem;color:var(--muted)}
+
+  .watch li{margin:8px 0}
+  .limits{font-size:.95rem;color:var(--muted)}
+  .limits ul{padding-left:18px}
+
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+  footer .in{max-width:1180px;margin:0 auto;padding:18px 24px 40px}
+
+  @media (max-width:860px){
+    .wrap{grid-template-columns:1fr;gap:10px}
+    nav.toc{position:static;display:flex;flex-wrap:wrap;gap:6px}
+    nav.toc p{width:100%}
+    nav.toc a{border:1px solid var(--line);border-radius:3px;background:#fff;padding:4px 8px}
+    h1{font-size:1.9rem}
+    .brief{grid-template-columns:1fr}
+    .brief .src{grid-column:1}
+  }
+  @media print{
+    nav.toc{display:none} .wrap{grid-template-columns:1fr}
+    header.mast{background:#fff;color:var(--ink)} .sub,.meta,.kicker{color:var(--ink)}
+    .item,.brief{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="mast-in">
+    <div class="kicker"><span class="dot"></span>Veille hebdomadaire · Sécurité civile</div>
+    <h1>BRH Florent</h1>
+    <p class="sub">Bulletin de renseignements hebdomadaire à l'usage du chef de centre — CIS Castelnau-de-Médoc · Sainte-Hélène · Salaunes</p>
+    <div class="meta">
+      <span class="test">N° 4</span>
+      <span>Période : <b>30 novembre au 6 décembre 2026</b></span>
+      <span>Rédigé le : <b>lundi 7 décembre 2026</b></span>
+      <span>Lecture : <b>≈ 10 min</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Sommaire">
+    <p>Sommaire</p>
+    <a href="#synthese">Synthèse</a>
+    <a href="#actu">1 · Actualité</a>
+    <a href="#juridique">2 · Juridique &amp; Parlement</a>
+    <a href="#rh">3 · RH &amp; dialogue social</a>
+    <a href="#doctrine">4 · Doctrine &amp; formation</a>
+    <a href="#surveiller">5 · À surveiller</a>
+    <a href="#sources">6 · Sources &amp; limites</a>
+  </nav>
+
+  <main>
+
+    <!-- SYNTHÈSE -->
+    <section id="synthese">
+      <h2><span class="n">00</span>Synthèse de la semaine</h2>
+      <div class="synth">
+        <ul>
+          <li><b>Sainte-Barbe du 4 décembre</b> (mise à jour) : environ 2 900 sapeurs-pompiers professionnels mobilisés devant les préfectures selon une source policière, dont près de 200 à Bordeaux. La grève est reconduite jusqu'au 13 février.</li>
+          <li><b>PLF 2027</b> (mise à jour) : le Sénat a adopté le 3 décembre les crédits de la mission « Sécurités ». La sécurité civile dispose d'environ 1,1 Md€ de crédits de paiement (+26 %), et un amendement ajoutant 6 M€ pour les moyens aériens a été voté. Le vote sur l'ensemble du texte est annoncé au 9 décembre.</li>
+          <li><b>PLFSS 2027</b> : le texte du Sénat comporte une réduction forfaitaire de cotisations de 2 000 € par salarié sapeur-pompier volontaire pour l'employeur, dans la limite de cinq salariés, à partir du 1er janvier 2027. Ce dispositif reste soumis à la nouvelle lecture.</li>
+          <li><b>Monde</b> : au Népal, 3 915 disparus des crues glaciaires d'août ont été déclarés morts, ce qui porte le bilan à 5 366 morts. Fortes pluies en Israël, dans le sud de la Turquie et au Kurdistan irakien du 1er au 4 décembre.</li>
+          <li><b>Réglementation</b> : aucun texte nouveau intéressant directement les SDIS n'a été repéré. Les sommaires du JO n'ont pas été lus directement (voir 06).</li>
+        </ul>
+      </div>
+      <div class="alert">
+        <strong>Actions sous 30 jours</strong> — aucune mise en conformité réglementaire n'a été identifiée. Un point d'organisation reste d'actualité :
+        <ul>
+          <li>Le mouvement de grève des SPP est prolongé jusqu'au 13 février. Assurez-vous que les consignes du SDIS 33 sur la continuité de service et la remontée des agents déclarés grévistes restent connues de vos adjoints et chefs de garde pendant la période des fêtes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ACTUALITÉ -->
+    <section id="actu">
+      <h2><span class="n">01</span>Actualité sécurité civile</h2>
+
+      <h3 class="zone">France</h3>
+
+      <p class="limits">Aucun événement opérationnel majeur en France n'a été repéré sur la période. Gironde et Nouvelle-Aquitaine : la recherche dédiée n'a fait remonter aucune information opérationnelle datée de la semaine. La mobilisation du 4 décembre à Bordeaux est traitée en 03. Le site du SDIS 33 et les communiqués de la préfecture n'ont pas été consultés.</p>
+
+      <h3 class="zone">Europe</h3>
+
+      <p class="limits">Aucune catastrophe majeure ni activation notable du mécanisme de protection civile de l'UE n'a été relevée cette semaine. Des inondations aux Açores (Portugal) apparaissent dans un titre de presse, mais la page n'a pas pu être ouverte et la date n'est pas établie.</p>
+
+      <h3 class="zone">Monde</h3>
+
+      <div class="brief">
+        <div class="pays">Népal<small>déclaration du 3 décembre</small></div>
+        <p>Les autorités ont déclaré morts 3 915 disparus des crues du 26 août, causées par l'effondrement d'un glacier près de la frontière chinoise. Le bilan népalais passe à 5 366 morts, dont 623 étrangers de 19 pays. L'identification d'autres disparus se poursuit. Côté tibétain, les médias d'État chinois comptaient 43 morts et 519 disparus en septembre.</p>
+        <div class="src"><a href="https://www.parismatch.be/actualites/monde/2026/12/03/inondations-au-nepal-les-pres-de-4-000-personnes-disparues-declarees-mortes-le-bilan-grimpe-a-5-366-victimes-IPHGA67JS5EBFMYRO653ONR6IY/">Paris Match Belgique (AFP), 3 déc.</a></div>
+      </div>
+      <div class="brief">
+        <div class="pays">Israël, Turquie, Irak<small>1er – 4 décembre</small></div>
+        <p>Épisode de fortes pluies sur la plaine côtière israélienne, avec jusqu'à 56 mm relevés à Palmachim et des cumuls de 100 à 200 mm prévus par endroits. Le sud de la Turquie a aussi été touché. Au Kurdistan irakien, des crues soudaines ont atteint près de 200 maisons à Kirkouk. Aucun bilan humain n'est rapporté.</p>
+        <div class="src"><a href="https://www.catnat.net/veille-catastrophes-naturelles/alertes-et-previsions/alertes-et-vigilances/38610-01-au-04-12-alerte-aux-fortes-pluies-et-inondations-pour-israel">CatNat, alerte Israël (1er–4 déc.)</a><a href="https://www.catnat.net/veille-catastrophes-naturelles/veille-des-catastrophes-naturelles/archive-des-catastrophes/231-intemperies-monde">CatNat, archive Intempéries</a> · <span class="tag n-presse">Relevés de veille</span></div>
+      </div>
+      <div class="brief">
+        <div class="pays">Équateur<small>vers le 6 décembre</small></div>
+        <p>Mise à jour de l'épisode El Niño signalé au n° 3 : un glissement de terrain et des inondations dus à de fortes pluies auraient tué cinq enfants. Je n'ai lu que le titre de l'article, sans lieu précis ni état des secours.</p>
+        <div class="src"><a href="https://washingtontimes.com/news/2026/dec/6/ecuador-5-children-killed-heavy-rains-unleash-landslide-floods">Washington Times, 6 déc.</a> · <span class="tag n-verif">Titre seul, à vérifier</span></div>
+      </div>
+    </section>
+
+    <!-- JURIDIQUE -->
+    <section id="juridique">
+      <h2><span class="n">02</span>Veille juridique &amp; parlementaire</h2>
+
+      <article class="item">
+        <div class="tags"><span class="tag p-moy">Priorité moyenne</span><span class="tag n-projet">Projet de loi de finances</span><span class="tag p-info">Mise à jour</span></div>
+        <h4>2.1 · PLF 2027 : le Sénat adopte les crédits de la mission « Sécurités »</h4>
+        <div class="when">Séance du jeudi 3 décembre 2026</div>
+        <p><b>Ce qui a changé depuis le n° 3 :</b> la séance publique a eu lieu. Selon Public Sénat, la sécurité civile dispose d'environ 1,1 Md€, en hausse de 26 % sur 2026, dont 90 M€ pour renouveler la flotte d'aéronefs. Le remplacement des 12 Canadair promis en 2022 prendra la forme d'une rénovation (rétrofit). Un amendement socialiste de 6 M€ pour les moyens aériens de lutte contre les incendies a été adopté contre l'avis du Gouvernement et de la commission.</p>
+        <p>La note de la commission des finances, lue en entier, donne pour le programme 161 : 2,1 Md€ en autorisations d'engagement (+109 %) et 1,1 Md€ en crédits de paiement (+25,6 %). Les nouveaux pactes capacitaires représentent 180 M€ d'AE et 76,6 M€ de CP en 2027, selon des modalités encore à préciser. Ils s'inscrivent dans l'annonce d'octobre : 1 Md€ sur 5 ans financé par 200 M€ de TSCA par an. Le rapporteur rappelle que le fléchage de ce produit vers les SDIS n'est pas garanti par le texte.</p>
+        <div class="cdc"><b>Pour le chef de centre :</b> les pactes capacitaires 2027 sont la voie la plus probable pour financer du matériel FDF supplémentaire au SDIS 33 après l'été 2026. Les modalités ne sont pas encore connues : utile pour préparer dès maintenant vos besoins prioritaires si le groupement vous les demande.</div>
+        <div class="src">Sources : <a href="https://www.publicsenat.fr/actualites/politique/budget-2027-le-senat-adopte-les-credits-de-la-mission-securites-la-gauche-denonce-labsence-de-moyens-dedies-a-la-loi-integrale-contre-les-violences-sexuelles-et-sexistes">Public Sénat, 3 déc.</a><a href="https://www.senat.fr/fileadmin/cru-1796113076/Commissions/Finances/2026-2027/PLF_2027/Essentiels/PLF27_Securite_civile_Essentiel_post_commission.pdf">Sénat, commission des finances, l'essentiel « Sécurité civile »</a> · <span class="tag n-projet">Navette en cours</span></div>
+      </article>
+
+      <article class="item">
+        <div class="tags"><span class="tag p-moy">Priorité moyenne</span><span class="tag n-projet">Projet, navette</span><span class="tag n-verif">À vérifier</span></div>
+        <h4>2.2 · PLFSS 2027 : réduction de cotisations pour les employeurs de SPV dans le texte du Sénat</h4>
+        <div class="when">Texte adopté par le Sénat (première lecture) ; nouvelle lecture à l'Assemblée annoncée le 7 décembre</div>
+        <p>Le tableau comparatif du Sénat, lu directement pour cette partie, fait apparaître une réduction forfaitaire de cotisations patronales de 2 000 € par salarié sapeur-pompier volontaire, dans la limite de cinq salariés par employeur. Elle s'appliquerait aux rémunérations dues à compter du 1er janvier 2027. Ce dispositif n'avait pas été signalé jusqu'ici. Son maintien dépend de la nouvelle lecture, puisque la CMP a échoué le 26 novembre.</p>
+        <p>Pour le taux employeur CNRACL 2027, le même document mentionne un plafond de 40 % à l'article 7 sexies, mais cette partie n'a été vue que par un résumé automatique. Le chiffre reste à confirmer (39,3 % ou 40 % selon les sources, n° 3).</p>
+        <div class="cdc"><b>Pour le chef de centre :</b> si la mesure est maintenue, c'est un argument concret à présenter aux employeurs privés de vos SPV, notamment pour les conventions de disponibilité. À ne pas annoncer avant le vote définitif.</div>
+        <div class="src">Source : <a href="https://www.senat.fr/tableau-historique/plfss2027.html">Sénat, tableau historique PLFSS 2027</a> · <span class="tag n-verif">Lecture partielle du document</span></div>
+      </article>
+
+      <p class="limits">Pas d'évolution repérée sur le projet de loi de modernisation de la sécurité civile : le <a href="https://www.elysee.fr/emmanuel-macron/2026/11/25/compte-rendu-du-conseil-des-ministres-du-25-novembre-2026">compte rendu du Conseil des ministres du 25 novembre</a> n'en fait pas mention. Rien de nouveau non plus sur la PPL réserve communale, les trilogues sur le mécanisme de protection civile de l'UE, la jurisprudence du Conseil d'État relative aux SDIS, ni sur un nouvel arrêté CatNat.</p>
+    </section>
+
+    <!-- RH -->
+    <section id="rh">
+      <h2><span class="n">03</span>RH, dialogue social &amp; volontariat</h2>
+
+      <article class="item">
+        <div class="tags"><span class="tag p-haute">Priorité haute</span><span class="tag n-presse">Presse (AFP)</span><span class="tag p-info">Mise à jour</span></div>
+        <h4>Sainte-Barbe : dépose des casques devant les préfectures, grève reconduite jusqu'au 13 février</h4>
+        <div class="when">Vendredi 4 décembre 2026</div>
+        <p><b>Ce qui a changé :</b> la journée annoncée a eu lieu et le mouvement, commencé le 13 août, est prolongé jusqu'au 13 février. Selon une source policière citée par l'AFP, environ 2 900 sapeurs-pompiers ont participé à une cinquantaine d'actions. À Bordeaux, environ 200 agents se sont rassemblés devant la préfecture de la Gironde. Casques et cercueils ont été déposés dans plusieurs villes. Une lettre de l'intersyndicale a été remise aux préfets à l'intention du ministre de l'Intérieur.</p>
+        <p>Les syndicats jugent insuffisante la hausse de TSCA de 200 M€ par an sur cinq ans. Ils rappellent que le secours d'urgence aux personnes représente 87 % de l'activité, soit plus de 4,89 millions d'interventions en 2025, et demandent un recentrage des missions.</p>
+        <div class="cdc"><b>Pour le chef de centre :</b> le conflit s'installe dans la durée, jusqu'au cœur de l'hiver. Prévoir que le sujet revienne lors des cérémonies de Sainte-Barbe de vos centres et des vœux.</div>
+        <div class="src">Sources : <a href="https://www.sudradio.fr/societe/en-colere-les-pompiers-professionnels-manifestent-devant-les-prefectures">Sud Radio (AFP), 4 déc.</a><a href="https://www.lagazettefrance.fr/article/en-colere-les-pompiers-professionnels-manifestent-devant-les-prefectures">La Gazette France (AFP), 4 déc.</a> · <span class="tag n-presse">Chiffres de source policière</span></div>
+      </article>
+
+      <p class="limits">Volontariat : la note de la tutelle attendue après l'arrêt du Conseil d'État du 9 juillet 2026 n'est toujours pas signalée comme publiée. Aucune information sur le sort des articles 8 et 13 du projet de loi de modernisation (congé SPV de 15 jours).</p>
+    </section>
+
+    <!-- DOCTRINE -->
+    <section id="doctrine">
+      <h2><span class="n">04</span>Doctrine, formation &amp; RETEX</h2>
+
+      <p class="limits">Aucune publication de doctrine, de formation ou de RETEX n'a été repérée cette semaine. Le mémento DGSCGC sur la « valeur du sauvé », attendu en décembre, n'est pas encore signalé comme publié. NexSIS : un amendement visant à fusionner l'Agence du numérique de la sécurité civile avec une autre agence aurait été rejeté au Sénat le 2 décembre. Je n'ai vu cette information que dans un résumé du compte rendu, elle reste à vérifier. Autres domaines (SSUAP, incendie, FDF/FEN, secours routier, NRBC, risques technologiques, GOC, transmissions, sécurité des intervenants, ENSOSP, HAS, INRS) : sans évolution significative repérée.</p>
+    </section>
+
+    <!-- À SURVEILLER -->
+    <section id="surveiller">
+      <h2><span class="n">05</span>Points à surveiller</h2>
+      <ul class="watch">
+        <li><b>Grève des SPP</b> — mouvement reconduit jusqu'au 13 février ; réponse du ministre à la lettre de l'intersyndicale (nouveau).</li>
+        <li><b>PLF 2027, programme 161</b> — vote du Sénat sur l'ensemble annoncé le 9 décembre, échéance des 70 jours le 17 décembre. Modalités des pactes capacitaires 2027 et fléchage des 200 M€ de TSCA.</li>
+        <li><b>PLFSS 2027</b> — nouvelle lecture à l'Assemblée annoncée le 7 décembre, puis Sénat et lecture définitive. Taux CNRACL 2027 et sort de la réduction de 2 000 € pour les employeurs de SPV (nouveau).</li>
+        <li><b>Projet de loi de modernisation de la sécurité civile</b> — toujours pas déposé ; sort des articles 8 et 13 (congé SPV de 15 jours).</li>
+        <li><b>Mémento DGSCGC « valeur du sauvé »</b> — publication attendue en décembre.</li>
+        <li><b>Mécanisme de protection civile de l'UE 2028-2034</b> — trilogues ; aucune nouvelle.</li>
+        <li><b>Note de la tutelle après l'arrêt du Conseil d'État du 9 juillet 2026 (SPV)</b> — pas de publication repérée.</li>
+        <li><b>Réserve communale</b> — deuxième lecture à l'Assemblée ou CMP. Pas d'évolution.</li>
+        <li><b>Décret n° 2026-1026 (maladies professionnelles)</b> — tableaux concernés toujours non vérifiés.</li>
+        <li><b>Arrêtés CatNat des 13 et 27 novembre</b> — communes concernées à vérifier : Hérault, Gard, Gironde.</li>
+        <li><b>Var et Alpes-Maritimes</b> — bilan consolidé de l'épisode du 25 novembre ; rien de nouveau trouvé.</li>
+        <li><b>JORF du 16 novembre au 6 décembre</b> — non lus directement : contrôle rétroactif à faire.</li>
+        <li><i>Clos :</i> préavis national et dépose des casques du 4 décembre (remplacé par la grève reconduite ci-dessus).</li>
+      </ul>
+    </section>
+
+    <!-- SOURCES -->
+    <section id="sources">
+      <h2><span class="n">06</span>Sources &amp; limites</h2>
+      <div class="limits">
+        <ul>
+          <li><b>Lacune :</b> les sommaires JORF du 30 novembre au 6 décembre n'ont pas été lus sur Légifrance. C'est la troisième semaine consécutive sans contrôle direct du JO ; un rattrapage manuel est recommandé.</li>
+          <li>Les pages du ministère de l'Intérieur sont restées inaccessibles (notamment le discours de clôture du salon Mondial secours et protection, dont la date n'a pas pu être établie). Les sites Washington Times, KESQ et 20 Minutes Suisse ont refusé la lecture.</li>
+          <li>Le compte rendu du Sénat du 2 décembre et le tableau historique du PLFSS n'ont été lus qu'en partie : les points qui en dépendent sont classés « À vérifier ».</li>
+          <li>Les chiffres de mobilisation du 4 décembre proviennent d'une source policière via l'AFP. Les données CatNat sont des relevés de veille et non des bilans officiels.</li>
+          <li>Sources principales : Public Sénat, Sénat (commission des finances, tableau PLFSS), Sud Radio et La Gazette France (AFP), Paris Match Belgique (AFP), CatNat, Élysée (compte rendu du Conseil des ministres).</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="in"><a href="../archives.html">Éditions précédentes</a> · BRH Florent — document de veille personnel, sans caractère officiel. Il ne remplace pas la consultation des sources citées.</div>
+</footer>
+
+</body>
+</html>
